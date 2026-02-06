@@ -1,0 +1,8 @@
+this is the current project workflow
+terraform -> management ec2 -> jenkins -> create pipeline -> pipeline pulls 3tier app code from github -> then check terraform file in github for creating infrastructure using checkov -> trivy will check requirments file within the code -> infrastructure will be created and application will be deployed -> install elk using docker management ec2 of log monitoring -> on frontend ec2 manually install modsecurity, falco, suricata along with filebeat which sends logs to management ec2 for elk -> install falco , suricata , filebeat on backend ec2 which sends logs to management ec2 for elk -> install falco , suricata , filebeat on database ec2 which sends logs to management ec2 for elk.
+
+modsecurity currently has community rules active
+falco monitors system calls
+suricata has alerting enabled using community rules 
+
+

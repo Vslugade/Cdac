@@ -1,0 +1,34 @@
+generatig a private key:
+-------------------------
+
+openssl genpkey -algorithm RSA -out private_key.pem -aes256
+
+from private key to publlic key:
+1)  openssl pkey -in private_key.pem -pubout -out public_key.pem
+
+display the key private and public in redable format:
+1)  openssl pkey -in private_key.pem -text -noout
+
+
+
+USING PUBLIC AND PRIVATE KEY FOR ENCRYPTION AND DECRYPTION:
+-------------------------------------------------------------
+1) encryptin:
+openssl pkeyutl -encrypt -in plaintext.txt -out ciphertext.bin -pubin -inkey public_key.pem
+2) decryption:
+openssl pkeyutl -decrypt -in ciphertext.bin -out decrypted.txt -inkey private_key.pem
+
+
+compare original plain text and decrypted cipher text:
+---------------------------------------------------------
+1) diff plaintext.txt decrypted.txt
+
+2) sha256sum plaintext.txt decrypted.txt 
+
+///////////////////////////////////////////////////////////////////////////
+
+PRactice question :
+
+consider 2 users alice and bob. alice creates a message "alice's message" and encripts with bobs public key. bob decripts it with his private key. HE then adds a second line to the message "bob's message" and encrypts with alics public key. alice decrypts with her private key. implement this step - y -step ysing openssl.
+
+

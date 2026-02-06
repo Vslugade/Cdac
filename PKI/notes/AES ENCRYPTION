@@ -1,0 +1,29 @@
+Encryption
+
+ditiss@Exit:~/Desktop/open_ssl$ 
+
+openssl enc -aes-256-cbc -pbkdf2 -in "aesprac.txt" -out encrypted_aes.txt
+
+
+
+DECRYPTION
+ditiss@Exit:~/Desktop/open_ssl$ 
+
+openssl enc -aes-256-cbc -pbkdf2 -d -in encrypted_aes.txt -out decrypted_aes.txt
+
+
+ENcryption usinh a random key:
+
+openssl rand -out secret.key 32
+
+openssl rand -out iv.bin 16
+
+xxd -p secret.key
+
+xxd -p iv.bin
+
+encryption:
+openssl enc -aes-256-cbc -in "message.txt" -out message.txt.enc -K $(xxd -p secret.key | tr -d '\n') -iv $(xxd -p iv.bin | tr -d '\n')
+
+decryption:
+openssl enc -aes-256-cbc -d -in "message.txt.enc" -out decrypted.txt -K $(xxd -p secret.key | tr -d '\n') -iv $(xxd -p iv.bin | tr -d '\n')

@@ -1,0 +1,98 @@
+PT = plain text, CT = cipher text, H = hash, DS = digital signature
+
+Senders Side:
+
+1] COnfidentiality:
+    a) encypt PT with the recievers public key (Options: RSA OR ECC).
+    b) This becomes CT
+2] Integraity and Non-Repudiation
+    a) Hash PT to get hash (Options: MD5, SHA-1, SHA256, SHA-3, SHA-512).
+    b) Encrypt/Sign hash with senders private key (Options: RSA or DSA).
+    c) This becomes DS.
+
+Sender -> CT, DS -> Reciever
+Attacker: CT, DS
+
+Recievers Side: REcieved CT, DS
+1] Confidentiality:
+    a) Decrypt CT with recievers private key.
+    b) This becomes PT
+
+2] Integrity and non-repudiation:
+    a) Hash PT to H-1
+    b) Decrypt/verify DS with senders public key to get H-2
+    c) match H-1 with H-2, if same, no tempering has happened and message definately came from 'the' sender.
+
+
+
+ALGORITHMS:
+======================
+Asymmetric key cryptography
+
+Confidentiality: Encrypt with recievers public key: RSA, ECC
+
+Integrity + NON-repudiation: Encryption  the hash with senders private key 
+(Digital SIgnatures): RSA or DSA
+
+    (a) RSA can be used both for confidentiality(encryption) and integrity + non repudiation (DIgital Signatures)
+    (b) Ecc can be used only for confidentiality (encryption)
+    (c) DSA can be used only for integrity+non-repudiation (Digital SIgnatures)
+
+*   Create a digital signature
+==============================
+
+openssl dgst -sha256 -sign private_key.pem -out file1.txt.sha256.sig file1.txt
+
+=> read file file1.txt, hash using sha-256, encrypt the hash with the senders privte kye to create a DS and store it in a file named file1.txt.sha256.sig .. by default it will use RSA algorithm
+
+
+*   verify a digital signature
+=============================
+openssl dgst -sha256 -verify public_key.pem -signature file1.txt.sha256.sig file1.txt
+
+
+
+
+
+
+
+*******************************************************************************88
+
+*   Generate DSA parameters:
+openssl dsaparam -out dsaparam.pem 2048
+
+*   Generate DSA priovate key
+openssl gendsa -out private_dsa.pem dsaparam.pem
+
+*   Extract public key 
+openssl dsa -in private_dsa.pem -pubout -out public_dsa.pem
+
+# Sign the message 
+openssl dgst -sha256 -sign private_dsa.pem -out signature.bin message.txt
+
+# verify the signature
+openssl dgst -sha256 -verify public_dsa.pem -signature signature.bin message.txt
+
+
+====================================================
+
+Digital signatures have a standard named as X.509
+Current version of X.509 standard is 3
+X.5.9V3 standard/Syntax
+
+
+
+=============================================================================
+
+XCA TOol
+--------
+sudo apt-get update
+sudo apt-get -y install xca
+
+Type xca in start -> search
+
+click File -> New Database -> Create a new directory named testxca under your user directory -> D`atabase name ditiss -> No password
+
+
+
+

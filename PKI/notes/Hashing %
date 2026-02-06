@@ -1,0 +1,10 @@
+HASH IN OPENSSL:
+Create a hash: sender 
+~ openssl dgst -sha256 -out hash1.txt myfile.txt
+Sender sends myfile.txt and hahs1.txt to reciever
+
+Create a hash: reciever
+~ openssl dgst -sha256 -out hash2.txt myfile.txt
+Reciever now compares hash1.txt with hash2,.txt 
+
+~ diff hash1.txt hash2.txt

@@ -1,0 +1,2150 @@
+ubuntu@ip-10-0-1-105:~$ curl -X GET "localhost:9200/logstash-*/_search?pretty" -H 'Content-Type: application/json' -d'
+{
+  "query": {
+    "bool": {
+      "should": [
+        { "term": { "fields.log_type.keyword": "modsecurity" } },
+        { "term": { "fields.log_type.keyword": "suricata" } },
+        { "term": { "fields.log_type.keyword": "falco" } }
+      ]
+    }
+  },
+  "size": 5,
+  "sort": [{"@timestamp": {"order": "desc"}}]
+}'
+{
+  "took" : 30,
+  "timed_out" : false,
+  "_shards" : {
+    "total" : 2,
+    "successful" : 2,
+    "skipped" : 0,
+    "failed" : 0
+  },
+  "hits" : {
+    "total" : {
+      "value" : 10000,
+      "relation" : "gte"
+    },
+    "max_score" : null,
+    "hits" : [
+      {
+        "_index" : "logstash-2026.01.27",
+        "_id" : "moS-_ZsB631-liqsJzZD",
+        "_score" : null,
+        "_source" : {
+          "@timestamp" : "2026-01-27T04:37:35.089Z",
+          "host" : {
+            "name" : "ip-10-0-1-191.ec2.internal"
+          },
+          "event_type" : "stats",
+          "log" : {
+            "offset" : 41917189,
+            "file" : {
+              "path" : "/var/log/suricata/eve.json"
+            }
+          },
+          "@version" : "1",
+          "tags" : [
+            "beats_input_raw_event",
+            "ids_event",
+            "suricata"
+          ],
+          "agent" : {
+            "version" : "8.19.10",
+            "ephemeral_id" : "a7dd0288-b336-48fa-9b9b-239de92dde3a",
+            "name" : "ip-10-0-1-191.ec2.internal",
+            "type" : "filebeat",
+            "id" : "bb4d0cd1-70c0-4f82-a4f6-df2b741157fe"
+          },
+          "fields" : {
+            "log_type" : "suricata"
+          },
+          "ecs" : {
+            "version" : "8.0.0"
+          },
+          "timestamp" : "2026-01-27T04:37:34.239805+0000",
+          "stats" : {
+            "defrag" : {
+              "ipv4" : {
+                "reassembled" : 0,
+                "fragments" : 0
+              },
+              "ipv6" : {
+                "reassembled" : 0,
+                "fragments" : 0
+              },
+              "max_frag_hits" : 0
+            },
+            "http" : {
+              "memuse" : 104,
+              "memcap" : 0
+            },
+            "capture" : {
+              "kernel_packets" : 39860,
+              "kernel_drops" : 0,
+              "afpacket" : {
+                "polls" : 755301,
+                "poll_signal" : 0,
+                "poll_timeout" : 736550,
+                "poll_errors" : 0,
+                "send_errors" : 0,
+                "busy_loop_avg" : 0,
+                "poll_data" : 18751
+              },
+              "errors" : 0
+            },
+            "detect" : {
+              "alert" : 103,
+              "alert_queue_overflow" : 0,
+              "alerts_suppressed" : 2126,
+              "engines" : [
+                {
+                  "rules_failed" : 0,
+                  "last_reload" : "2026-01-26T18:19:23.801028+0000",
+                  "id" : 0,
+                  "rules_loaded" : 47893
+                }
+              ]
+            },
+            "app_layer" : {
+              "flow" : {
+                "nfs_udp" : 0,
+                "dcerpc_tcp" : 0,
+                "dhcp" : 21,
+                "rfb" : 0,
+                "failed_tcp" : 3,
+                "bittorrent-dht" : 0,
+                "telnet" : 0,
+                "quic" : 0,
+                "ssh" : 18,
+                "ntp" : 2461,
+                "ftp" : 0,
+                "tls" : 9,
+                "ike" : 0,
+                "ftp-data" : 0,
+                "nfs_tcp" : 0,
+                "snmp" : 0,
+                "dns_udp" : 14,
+                "dns_tcp" : 0,
+                "smb" : 0,
+                "tftp" : 0,
+                "krb5_udp" : 0,
+                "http" : 1954,
+                "sip" : 0,
+                "dcerpc_udp" : 0,
+                "smtp" : 0,
+                "krb5_tcp" : 0,
+                "failed_udp" : 325,
+                "imap" : 0,
+                "rdp" : 0,
+                "mqtt" : 0,
+                "http2" : 0
+              },
+              "error" : {
+                "nfs_udp" : {
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "telnet" : {
+                  "gap" : 0,
+                  "internal" : 0,
+                  "alloc" : 0,
+                  "parser" : 0
+                },
+                "dcerpc_tcp" : {
+                  "gap" : 0,
+                  "internal" : 0,
+                  "alloc" : 0,
+                  "parser" : 0
+                },
+                "failed_tcp" : {
+                  "gap" : 0
+                },
+                "rfb" : {
+                  "gap" : 0,
+                  "internal" : 0,
+                  "alloc" : 0,
+                  "parser" : 0
+                },
+                "bittorrent-dht" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "dhcp" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "quic" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "ssh" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "ntp" : {
+                  "gap" : 0,
+                  "internal" : 0,
+                  "alloc" : 0,
+                  "parser" : 0
+                },
+                "ftp" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "tls" : {
+                  "gap" : 0,
+                  "internal" : 0,
+                  "alloc" : 0,
+                  "parser" : 0
+                },
+                "ftp-data" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "ike" : {
+                  "gap" : 0,
+                  "internal" : 0,
+                  "alloc" : 0,
+                  "parser" : 0
+                },
+                "nfs_tcp" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "snmp" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "dns_tcp" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "smb" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "dns_udp" : {
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "tftp" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "krb5_udp" : {
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "http" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "smtp" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "dcerpc_udp" : {
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "sip" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "krb5_tcp" : {
+                  "gap" : 0,
+                  "internal" : 0,
+                  "alloc" : 0,
+                  "parser" : 0
+                },
+                "imap" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "rdp" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "mqtt" : {
+                  "gap" : 0,
+                  "internal" : 0,
+                  "alloc" : 0,
+                  "parser" : 0
+                },
+                "http2" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                }
+              },
+              "tx" : {
+                "nfs_udp" : 0,
+                "telnet" : 0,
+                "dcerpc_tcp" : 0,
+                "rfb" : 0,
+                "dhcp" : 42,
+                "bittorrent-dht" : 0,
+                "quic" : 0,
+                "ssh" : 0,
+                "ntp" : 2461,
+                "ftp" : 0,
+                "tls" : 0,
+                "ftp-data" : 0,
+                "ike" : 0,
+                "nfs_tcp" : 0,
+                "snmp" : 0,
+                "dns_udp" : 28,
+                "dns_tcp" : 0,
+                "smb" : 0,
+                "tftp" : 0,
+                "krb5_udp" : 0,
+                "http" : 1955,
+                "dcerpc_udp" : 0,
+                "sip" : 0,
+                "smtp" : 0,
+                "krb5_tcp" : 0,
+                "imap" : 0,
+                "rdp" : 0,
+                "mqtt" : 0,
+                "http2" : 0
+              },
+              "expectations" : 0
+            },
+            "tcp" : {
+              "insert_data_overlap_fail" : 0,
+              "pseudo_failed" : 0,
+              "segment_from_pool" : 5455,
+              "midstream_pickups" : 0,
+              "pkt_on_wrong_thread" : 0,
+              "rst" : 223,
+              "stream_depth_reached" : 2,
+              "ssn_from_pool" : 1969,
+              "memuse" : 1212456,
+              "pseudo" : 0,
+              "insert_data_normal_fail" : 0,
+              "sessions" : 2219,
+              "synack" : 2776,
+              "overlap" : 59,
+              "ssn_from_cache" : 250,
+              "reassembly_memuse" : 237568,
+              "ssn_memcap_drop" : 0,
+              "segment_memcap_drop" : 0,
+              "ack_unseen_data" : 0,
+              "overlap_diff_data" : 0,
+              "reassembly_gap" : 0,
+              "segment_from_cache" : 779,
+              "invalid_checksum" : 1,
+              "syn" : 2291,
+              "active_sessions" : 3
+            },
+            "flow" : {
+              "wrk" : {
+                "spare_sync" : 49,
+                "spare_sync_incomplete" : 6,
+                "flows_evicted_pkt_inject" : 499,
+                "spare_sync_empty" : 0,
+                "flows_evicted_needs_work" : 257,
+                "flows_evicted" : 6,
+                "spare_sync_avg" : 99,
+                "flows_injected" : 251,
+                "flows_injected_max" : 0
+              },
+              "get_used_eval_reject" : 0,
+              "get_used_eval_busy" : 0,
+              "end" : {
+                "state" : {
+                  "closed" : 2120,
+                  "local_bypassed" : 0,
+                  "new" : 451,
+                  "established" : 2478
+                },
+                "tcp_liberal" : 0,
+                "tcp_state" : {
+                  "closing" : 0,
+                  "closed" : 2119,
+                  "fin_wait1" : 0,
+                  "syn_sent" : 0,
+                  "last_ack" : 1,
+                  "close_wait" : 0,
+                  "established" : 2,
+                  "syn_recv" : 94,
+                  "fin_wait2" : 0,
+                  "time_wait" : 0,
+                  "none" : 0
+                }
+              },
+              "spare" : 9899,
+              "active" : 24,
+              "recycler" : {
+                "recycled" : 4792,
+                "queue_avg" : 0,
+                "queue_max" : 5
+              },
+              "icmpv6" : 10,
+              "udp" : 2821,
+              "memcap" : 0,
+              "memuse" : 7154304,
+              "tcp" : 2242,
+              "emerg_mode_entered" : 0,
+              "mgr" : {
+                "full_hash_pass" : 3725,
+                "rows_maxlen" : 2,
+                "flows_notimeout" : 5664,
+                "flows_checked" : 10707,
+                "flows_timeout" : 5043,
+                "flows_evicted" : 5043,
+                "flows_evicted_needs_work" : 251,
+                "rows_per_sec" : 6553
+              },
+              "get_used" : 0,
+              "get_used_failed" : 0,
+              "get_used_eval" : 0,
+              "icmpv4" : 0,
+              "tcp_reuse" : 6,
+              "total" : 5073,
+              "emerg_mode_over" : 0
+            },
+            "decoder" : {
+              "gre" : 0,
+              "erspan" : 0,
+              "event" : {
+                "erspan" : {
+                  "unsupported_version" : 0,
+                  "too_many_vlan_layers" : 0,
+                  "header_too_small" : 0
+                },
+                "icmpv6" : {
+                  "unassigned_type" : 0,
+                  "pkt_too_small" : 0,
+                  "ipv6_unknown_version" : 0,
+                  "unknown_code" : 0,
+                  "ipv6_trunc_pkt" : 0,
+                  "mld_message_with_invalid_hl" : 0,
+                  "experimentation_type" : 0,
+                  "unknown_type" : 0
+                },
+                "ethernet" : {
+                  "pkt_too_small" : 0
+                },
+                "vxlan" : {
+                  "unknown_payload_type" : 0
+                },
+                "mpls" : {
+                  "bad_label_reserved" : 0,
+                  "header_too_small" : 0,
+                  "unknown_payload_type" : 0,
+                  "bad_label_router_alert" : 0,
+                  "bad_label_implicit_null" : 0,
+                  "pkt_too_small" : 0
+                },
+                "tcp" : {
+                  "opt_invalid_len" : 0,
+                  "hlen_too_small" : 0,
+                  "opt_duplicate" : 0,
+                  "pkt_too_small" : 0,
+                  "invalid_optlen" : 0
+                },
+                "geneve" : {
+                  "unknown_payload_type" : 0
+                },
+                "icmpv4" : {
+                  "ipv4_trunc_pkt" : 0,
+                  "pkt_too_small" : 0,
+                  "ipv4_unknown_ver" : 0,
+                  "unknown_type" : 0,
+                  "unknown_code" : 0
+                },
+                "ltnull" : {
+                  "unsupported_type" : 0,
+                  "pkt_too_small" : 0
+                },
+                "pppoe" : {
+                  "wrong_code" : 0,
+                  "pkt_too_small" : 0,
+                  "malformed_tags" : 0
+                },
+                "ipv6" : {
+                  "hopopts_only_padding" : 0,
+                  "exthdr_dupl_hh" : 0,
+                  "fh_non_zero_reserved_field" : 0,
+                  "exthdr_useless_fh" : 0,
+                  "exthdr_invalid_optlen" : 0,
+                  "trunc_pkt" : 0,
+                  "exthdr_dupl_rh" : 0,
+                  "exthdr_ah_res_not_null" : 0,
+                  "trunc_exthdr" : 0,
+                  "frag_invalid_length" : 0,
+                  "unknown_next_header" : 0,
+                  "frag_ignored" : 0,
+                  "ipv6_in_ipv6_too_small" : 0,
+                  "dstopts_unknown_opt" : 0,
+                  "data_after_none_header" : 0,
+                  "exthdr_dupl_ah" : 0,
+                  "icmpv4" : 0,
+                  "dstopts_only_padding" : 0,
+                  "exthdr_dupl_eh" : 0,
+                  "rh_type_0" : 0,
+                  "ipv6_in_ipv6_wrong_version" : 0,
+                  "frag_pkt_too_large" : 0,
+                  "exthdr_dupl_dh" : 0,
+                  "hopopts_unknown_opt" : 0,
+                  "frag_overlap" : 0,
+                  "wrong_ip_version" : 0,
+                  "ipv4_in_ipv6_too_small" : 0,
+                  "ipv4_in_ipv6_wrong_version" : 0,
+                  "zero_len_padn" : 0,
+                  "exthdr_dupl_fh" : 0,
+                  "pkt_too_small" : 0
+                },
+                "vlan" : {
+                  "too_many_layers" : 0,
+                  "unknown_type" : 0,
+                  "header_too_small" : 0
+                },
+                "sctp" : {
+                  "pkt_too_small" : 0
+                },
+                "ieee8021ah" : {
+                  "header_too_small" : 0
+                },
+                "ipraw" : {
+                  "invalid_ip_version" : 0
+                },
+                "ppp" : {
+                  "wrong_type" : 0,
+                  "unsup_proto" : 0,
+                  "ip4_pkt_too_small" : 0,
+                  "ip6_pkt_too_small" : 0,
+                  "vju_pkt_too_small" : 0,
+                  "pkt_too_small" : 0
+                },
+                "udp" : {
+                  "pkt_too_small" : 0,
+                  "hlen_too_small" : 0,
+                  "len_invalid" : 0,
+                  "hlen_invalid" : 0
+                },
+                "dce" : {
+                  "pkt_too_small" : 0
+                },
+                "sll" : {
+                  "pkt_too_small" : 0
+                },
+                "ipv4" : {
+                  "opt_invalid" : 0,
+                  "frag_pkt_too_large" : 0,
+                  "opt_invalid_len" : 0,
+                  "trunc_pkt" : 0,
+                  "frag_overlap" : 0,
+                  "icmpv6" : 0,
+                  "opt_malformed" : 0,
+                  "wrong_ip_version" : 0,
+                  "opt_unknown" : 0,
+                  "frag_ignored" : 0,
+                  "opt_eol_required" : 0,
+                  "opt_pad_required" : 0,
+                  "hlen_too_small" : 0,
+                  "opt_duplicate" : 0,
+                  "iplen_smaller_than_hlen" : 0,
+                  "pkt_too_small" : 0
+                },
+                "vntag" : {
+                  "unknown_type" : 0,
+                  "header_too_small" : 0
+                },
+                "nsh" : {
+                  "unknown_payload" : 0,
+                  "unsupported_type" : 0,
+                  "header_too_small" : 0,
+                  "unsupported_version" : 0,
+                  "bad_header_length" : 0,
+                  "reserved_type" : 0
+                },
+                "esp" : {
+                  "pkt_too_small" : 0
+                },
+                "chdlc" : {
+                  "pkt_too_small" : 0
+                },
+                "gre" : {
+                  "version1_flags" : 0,
+                  "version1_chksum" : 0,
+                  "version1_wrong_protocol" : 0,
+                  "version1_ssr" : 0,
+                  "version0_malformed_sre_hdr" : 0,
+                  "version0_recur" : 0,
+                  "version0_hdr_too_big" : 0,
+                  "wrong_version" : 0,
+                  "version1_route" : 0,
+                  "version1_hdr_too_big" : 0,
+                  "version1_recur" : 0,
+                  "version1_no_key" : 0,
+                  "version0_flags" : 0,
+                  "pkt_too_small" : 0,
+                  "version1_malformed_sre_hdr" : 0
+                }
+              },
+              "arp" : 2744,
+              "icmpv6" : 10,
+              "pkts" : 39860,
+              "ethernet" : 39860,
+              "vxlan" : 0,
+              "tcp" : 31789,
+              "mpls" : 0,
+              "geneve" : 0,
+              "icmpv4" : 0,
+              "bytes" : 13291692,
+              "vlan_qinqinq" : 0,
+              "invalid" : 0,
+              "pppoe" : 0,
+              "ipv6" : 335,
+              "ipv4_in_ipv6" : 0,
+              "vlan" : 0,
+              "sctp" : 0,
+              "ieee8021ah" : 0,
+              "ipv6_in_ipv6" : 0,
+              "ppp" : 0,
+              "udp" : 5317,
+              "max_mac_addrs_src" : 0,
+              "sll" : 0,
+              "ipv4" : 36781,
+              "max_pkt_size" : 1514,
+              "raw" : 0,
+              "vlan_qinq" : 0,
+              "avg_pkt_size" : 333,
+              "vntag" : 0,
+              "null" : 0,
+              "max_mac_addrs_dst" : 0,
+              "teredo" : 0,
+              "nsh" : 0,
+              "too_many_layers" : 0,
+              "esp" : 0,
+              "unknown_ethertype" : 0,
+              "chdlc" : 0
+            },
+            "memcap_pressure" : 5,
+            "ftp" : {
+              "memuse" : 0,
+              "memcap" : 0
+            },
+            "uptime" : 37095,
+            "file_store" : {
+              "open_files" : 0
+            },
+            "memcap_pressure_max" : 5,
+            "flow_bypassed" : {
+              "closed" : 0,
+              "local_bytes" : 0,
+              "local_capture_bytes" : 0,
+              "local_capture_pkts" : 0,
+              "pkts" : 0,
+              "bytes" : 0,
+              "local_pkts" : 0
+            }
+          },
+          "input" : {
+            "type" : "log"
+          }
+        },
+        "sort" : [
+          1769488655089
+        ]
+      },
+      {
+        "_index" : "logstash-2026.01.27",
+        "_id" : "mYS-_ZsB631-liqsJzZD",
+        "_score" : null,
+        "_source" : {
+          "@timestamp" : "2026-01-27T04:37:28.088Z",
+          "flow_id" : 26554749704148,
+          "host" : {
+            "name" : "ip-10-0-1-191.ec2.internal"
+          },
+          "app_proto" : "ntp",
+          "src_ip" : "10.0.1.191",
+          "log" : {
+            "file" : {
+              "path" : "/var/log/suricata/eve.json"
+            },
+            "offset" : 41916728
+          },
+          "@version" : "1",
+          "dest_ip" : "169.254.169.123",
+          "tags" : [
+            "beats_input_raw_event",
+            "ids_event",
+            "suricata"
+          ],
+          "agent" : {
+            "version" : "8.19.10",
+            "ephemeral_id" : "a7dd0288-b336-48fa-9b9b-239de92dde3a",
+            "name" : "ip-10-0-1-191.ec2.internal",
+            "type" : "filebeat",
+            "id" : "bb4d0cd1-70c0-4f82-a4f6-df2b741157fe"
+          },
+          "proto" : "UDP",
+          "fields" : {
+            "log_type" : "suricata"
+          },
+          "flow" : {
+            "pkts_toclient" : 1,
+            "bytes_toserver" : 90,
+            "age" : 0,
+            "end" : "2026-01-27T04:32:24.661680+0000",
+            "state" : "established",
+            "bytes_toclient" : 90,
+            "reason" : "timeout",
+            "pkts_toserver" : 1,
+            "start" : "2026-01-27T04:32:24.661542+0000",
+            "alerted" : false
+          },
+          "ecs" : {
+            "version" : "8.0.0"
+          },
+          "dest_port" : 123,
+          "in_iface" : "enp39s0",
+          "src_port" : 33720,
+          "timestamp" : "2026-01-27T04:37:27.525689+0000",
+          "input" : {
+            "type" : "log"
+          },
+          "event_type" : "flow"
+        },
+        "sort" : [
+          1769488648088
+        ]
+      },
+      {
+        "_index" : "logstash-2026.01.27",
+        "_id" : "mIS-_ZsB631-liqsJzZD",
+        "_score" : null,
+        "_source" : {
+          "@timestamp" : "2026-01-27T04:37:27.087Z",
+          "host" : {
+            "name" : "ip-10-0-1-191.ec2.internal"
+          },
+          "stats" : {
+            "defrag" : {
+              "ipv6" : {
+                "reassembled" : 0,
+                "fragments" : 0
+              },
+              "max_frag_hits" : 0,
+              "ipv4" : {
+                "reassembled" : 0,
+                "fragments" : 0
+              }
+            },
+            "http" : {
+              "memuse" : 104,
+              "memcap" : 0
+            },
+            "capture" : {
+              "kernel_packets" : 39859,
+              "kernel_drops" : 0,
+              "afpacket" : {
+                "polls" : 755181,
+                "poll_signal" : 0,
+                "poll_timeout" : 736431,
+                "poll_errors" : 0,
+                "send_errors" : 0,
+                "busy_loop_avg" : 0,
+                "poll_data" : 18750
+              },
+              "errors" : 0
+            },
+            "detect" : {
+              "alert" : 103,
+              "alert_queue_overflow" : 0,
+              "engines" : [
+                {
+                  "rules_failed" : 0,
+                  "last_reload" : "2026-01-26T18:19:23.801028+0000",
+                  "id" : 0,
+                  "rules_loaded" : 47893
+                }
+              ],
+              "alerts_suppressed" : 2126
+            },
+            "tcp" : {
+              "insert_data_overlap_fail" : 0,
+              "pseudo_failed" : 0,
+              "segment_from_pool" : 5455,
+              "midstream_pickups" : 0,
+              "pkt_on_wrong_thread" : 0,
+              "rst" : 223,
+              "stream_depth_reached" : 2,
+              "ssn_from_pool" : 1969,
+              "insert_data_normal_fail" : 0,
+              "memuse" : 1212456,
+              "pseudo" : 0,
+              "sessions" : 2219,
+              "synack" : 2776,
+              "ssn_from_cache" : 250,
+              "overlap" : 59,
+              "ssn_memcap_drop" : 0,
+              "reassembly_memuse" : 237568,
+              "segment_memcap_drop" : 0,
+              "ack_unseen_data" : 0,
+              "overlap_diff_data" : 0,
+              "segment_from_cache" : 779,
+              "invalid_checksum" : 1,
+              "reassembly_gap" : 0,
+              "syn" : 2291,
+              "active_sessions" : 3
+            },
+            "app_layer" : {
+              "flow" : {
+                "nfs_udp" : 0,
+                "telnet" : 0,
+                "dhcp" : 21,
+                "rfb" : 0,
+                "dcerpc_tcp" : 0,
+                "bittorrent-dht" : 0,
+                "failed_tcp" : 3,
+                "quic" : 0,
+                "ssh" : 18,
+                "ntp" : 2461,
+                "ftp" : 0,
+                "tls" : 9,
+                "ftp-data" : 0,
+                "ike" : 0,
+                "nfs_tcp" : 0,
+                "snmp" : 0,
+                "dns_udp" : 14,
+                "smb" : 0,
+                "dns_tcp" : 0,
+                "tftp" : 0,
+                "krb5_udp" : 0,
+                "http" : 1954,
+                "dcerpc_udp" : 0,
+                "smtp" : 0,
+                "sip" : 0,
+                "krb5_tcp" : 0,
+                "failed_udp" : 324,
+                "imap" : 0,
+                "rdp" : 0,
+                "mqtt" : 0,
+                "http2" : 0
+              },
+              "tx" : {
+                "nfs_udp" : 0,
+                "dcerpc_tcp" : 0,
+                "dhcp" : 42,
+                "rfb" : 0,
+                "telnet" : 0,
+                "bittorrent-dht" : 0,
+                "quic" : 0,
+                "ssh" : 0,
+                "ntp" : 2461,
+                "ftp" : 0,
+                "tls" : 0,
+                "ike" : 0,
+                "ftp-data" : 0,
+                "nfs_tcp" : 0,
+                "snmp" : 0,
+                "dns_tcp" : 0,
+                "dns_udp" : 28,
+                "smb" : 0,
+                "tftp" : 0,
+                "krb5_udp" : 0,
+                "http" : 1955,
+                "smtp" : 0,
+                "dcerpc_udp" : 0,
+                "sip" : 0,
+                "krb5_tcp" : 0,
+                "imap" : 0,
+                "rdp" : 0,
+                "mqtt" : 0,
+                "http2" : 0
+              },
+              "error" : {
+                "nfs_udp" : {
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "telnet" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "dhcp" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "dcerpc_tcp" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "rfb" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "bittorrent-dht" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "failed_tcp" : {
+                  "gap" : 0
+                },
+                "quic" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "ssh" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "ntp" : {
+                  "gap" : 0,
+                  "internal" : 0,
+                  "alloc" : 0,
+                  "parser" : 0
+                },
+                "ftp" : {
+                  "gap" : 0,
+                  "internal" : 0,
+                  "alloc" : 0,
+                  "parser" : 0
+                },
+                "tls" : {
+                  "gap" : 0,
+                  "internal" : 0,
+                  "alloc" : 0,
+                  "parser" : 0
+                },
+                "ike" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "ftp-data" : {
+                  "gap" : 0,
+                  "internal" : 0,
+                  "alloc" : 0,
+                  "parser" : 0
+                },
+                "nfs_tcp" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "snmp" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "dns_tcp" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "smb" : {
+                  "gap" : 0,
+                  "internal" : 0,
+                  "alloc" : 0,
+                  "parser" : 0
+                },
+                "dns_udp" : {
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "tftp" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "krb5_udp" : {
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "http" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "smtp" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "sip" : {
+                  "gap" : 0,
+                  "internal" : 0,
+                  "alloc" : 0,
+                  "parser" : 0
+                },
+                "dcerpc_udp" : {
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "krb5_tcp" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "imap" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "rdp" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "mqtt" : {
+                  "gap" : 0,
+                  "internal" : 0,
+                  "alloc" : 0,
+                  "parser" : 0
+                },
+                "http2" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                }
+              },
+              "expectations" : 0
+            },
+            "flow" : {
+              "active" : 24,
+              "get_used_eval_reject" : 0,
+              "get_used_eval_busy" : 0,
+              "end" : {
+                "state" : {
+                  "closed" : 2120,
+                  "local_bypassed" : 0,
+                  "new" : 451,
+                  "established" : 2477
+                },
+                "tcp_state" : {
+                  "closed" : 2119,
+                  "closing" : 0,
+                  "fin_wait1" : 0,
+                  "syn_sent" : 0,
+                  "last_ack" : 1,
+                  "close_wait" : 0,
+                  "established" : 2,
+                  "syn_recv" : 94,
+                  "fin_wait2" : 0,
+                  "time_wait" : 0,
+                  "none" : 0
+                },
+                "tcp_liberal" : 0
+              },
+              "spare" : 9898,
+              "wrk" : {
+                "spare_sync" : 49,
+                "spare_sync_incomplete" : 6,
+                "spare_sync_empty" : 0,
+                "flows_evicted_pkt_inject" : 499,
+                "flows_evicted_needs_work" : 257,
+                "flows_evicted" : 6,
+                "spare_sync_avg" : 99,
+                "flows_injected" : 251,
+                "flows_injected_max" : 0
+              },
+              "recycler" : {
+                "recycled" : 4791,
+                "queue_avg" : 0,
+                "queue_max" : 5
+              },
+              "icmpv6" : 10,
+              "udp" : 2820,
+              "memcap" : 0,
+              "tcp" : 2242,
+              "emerg_mode_entered" : 0,
+              "memuse" : 7154304,
+              "mgr" : {
+                "full_hash_pass" : 3725,
+                "flows_notimeout" : 5663,
+                "rows_maxlen" : 2,
+                "flows_checked" : 10705,
+                "flows_timeout" : 5042,
+                "flows_evicted" : 5042,
+                "flows_evicted_needs_work" : 251,
+                "rows_per_sec" : 6553
+              },
+              "get_used" : 0,
+              "icmpv4" : 0,
+              "get_used_eval" : 0,
+              "get_used_failed" : 0,
+              "tcp_reuse" : 6,
+              "total" : 5072,
+              "emerg_mode_over" : 0
+            },
+            "ftp" : {
+              "memuse" : 0,
+              "memcap" : 0
+            },
+            "decoder" : {
+              "unknown_ethertype" : 0,
+              "erspan" : 0,
+              "event" : {
+                "erspan" : {
+                  "unsupported_version" : 0,
+                  "too_many_vlan_layers" : 0,
+                  "header_too_small" : 0
+                },
+                "icmpv6" : {
+                  "unassigned_type" : 0,
+                  "experimentation_type" : 0,
+                  "unknown_code" : 0,
+                  "ipv6_unknown_version" : 0,
+                  "ipv6_trunc_pkt" : 0,
+                  "mld_message_with_invalid_hl" : 0,
+                  "unknown_type" : 0,
+                  "pkt_too_small" : 0
+                },
+                "ethernet" : {
+                  "pkt_too_small" : 0
+                },
+                "vxlan" : {
+                  "unknown_payload_type" : 0
+                },
+                "tcp" : {
+                  "opt_invalid_len" : 0,
+                  "opt_duplicate" : 0,
+                  "hlen_too_small" : 0,
+                  "pkt_too_small" : 0,
+                  "invalid_optlen" : 0
+                },
+                "mpls" : {
+                  "bad_label_reserved" : 0,
+                  "header_too_small" : 0,
+                  "unknown_payload_type" : 0,
+                  "bad_label_router_alert" : 0,
+                  "bad_label_implicit_null" : 0,
+                  "pkt_too_small" : 0
+                },
+                "geneve" : {
+                  "unknown_payload_type" : 0
+                },
+                "icmpv4" : {
+                  "unknown_code" : 0,
+                  "ipv4_trunc_pkt" : 0,
+                  "ipv4_unknown_ver" : 0,
+                  "pkt_too_small" : 0,
+                  "unknown_type" : 0
+                },
+                "ltnull" : {
+                  "unsupported_type" : 0,
+                  "pkt_too_small" : 0
+                },
+                "pppoe" : {
+                  "wrong_code" : 0,
+                  "pkt_too_small" : 0,
+                  "malformed_tags" : 0
+                },
+                "ipv6" : {
+                  "exthdr_dupl_hh" : 0,
+                  "hopopts_only_padding" : 0,
+                  "fh_non_zero_reserved_field" : 0,
+                  "exthdr_useless_fh" : 0,
+                  "exthdr_dupl_rh" : 0,
+                  "trunc_pkt" : 0,
+                  "exthdr_invalid_optlen" : 0,
+                  "exthdr_ah_res_not_null" : 0,
+                  "frag_invalid_length" : 0,
+                  "trunc_exthdr" : 0,
+                  "frag_ignored" : 0,
+                  "unknown_next_header" : 0,
+                  "ipv6_in_ipv6_too_small" : 0,
+                  "exthdr_dupl_ah" : 0,
+                  "data_after_none_header" : 0,
+                  "dstopts_unknown_opt" : 0,
+                  "icmpv4" : 0,
+                  "dstopts_only_padding" : 0,
+                  "exthdr_dupl_eh" : 0,
+                  "rh_type_0" : 0,
+                  "ipv6_in_ipv6_wrong_version" : 0,
+                  "frag_pkt_too_large" : 0,
+                  "exthdr_dupl_dh" : 0,
+                  "hopopts_unknown_opt" : 0,
+                  "frag_overlap" : 0,
+                  "wrong_ip_version" : 0,
+                  "ipv4_in_ipv6_too_small" : 0,
+                  "ipv4_in_ipv6_wrong_version" : 0,
+                  "zero_len_padn" : 0,
+                  "exthdr_dupl_fh" : 0,
+                  "pkt_too_small" : 0
+                },
+                "vlan" : {
+                  "too_many_layers" : 0,
+                  "unknown_type" : 0,
+                  "header_too_small" : 0
+                },
+                "sctp" : {
+                  "pkt_too_small" : 0
+                },
+                "ieee8021ah" : {
+                  "header_too_small" : 0
+                },
+                "ipraw" : {
+                  "invalid_ip_version" : 0
+                },
+                "ppp" : {
+                  "wrong_type" : 0,
+                  "unsup_proto" : 0,
+                  "ip4_pkt_too_small" : 0,
+                  "ip6_pkt_too_small" : 0,
+                  "pkt_too_small" : 0,
+                  "vju_pkt_too_small" : 0
+                },
+                "udp" : {
+                  "hlen_invalid" : 0,
+                  "hlen_too_small" : 0,
+                  "len_invalid" : 0,
+                  "pkt_too_small" : 0
+                },
+                "dce" : {
+                  "pkt_too_small" : 0
+                },
+                "sll" : {
+                  "pkt_too_small" : 0
+                },
+                "ipv4" : {
+                  "opt_invalid" : 0,
+                  "frag_pkt_too_large" : 0,
+                  "opt_invalid_len" : 0,
+                  "trunc_pkt" : 0,
+                  "frag_overlap" : 0,
+                  "icmpv6" : 0,
+                  "opt_malformed" : 0,
+                  "wrong_ip_version" : 0,
+                  "opt_unknown" : 0,
+                  "opt_eol_required" : 0,
+                  "frag_ignored" : 0,
+                  "opt_pad_required" : 0,
+                  "hlen_too_small" : 0,
+                  "opt_duplicate" : 0,
+                  "iplen_smaller_than_hlen" : 0,
+                  "pkt_too_small" : 0
+                },
+                "vntag" : {
+                  "unknown_type" : 0,
+                  "header_too_small" : 0
+                },
+                "nsh" : {
+                  "unknown_payload" : 0,
+                  "unsupported_type" : 0,
+                  "header_too_small" : 0,
+                  "unsupported_version" : 0,
+                  "bad_header_length" : 0,
+                  "reserved_type" : 0
+                },
+                "esp" : {
+                  "pkt_too_small" : 0
+                },
+                "chdlc" : {
+                  "pkt_too_small" : 0
+                },
+                "gre" : {
+                  "version1_chksum" : 0,
+                  "version1_flags" : 0,
+                  "version1_wrong_protocol" : 0,
+                  "version1_ssr" : 0,
+                  "version0_malformed_sre_hdr" : 0,
+                  "version1_route" : 0,
+                  "version0_hdr_too_big" : 0,
+                  "wrong_version" : 0,
+                  "version0_recur" : 0,
+                  "version1_hdr_too_big" : 0,
+                  "version1_recur" : 0,
+                  "version1_no_key" : 0,
+                  "version0_flags" : 0,
+                  "pkt_too_small" : 0,
+                  "version1_malformed_sre_hdr" : 0
+                }
+              },
+              "arp" : 2744,
+              "pkts" : 39859,
+              "ethernet" : 39859,
+              "icmpv6" : 10,
+              "vxlan" : 0,
+              "tcp" : 31789,
+              "mpls" : 0,
+              "geneve" : 0,
+              "icmpv4" : 0,
+              "bytes" : 13291554,
+              "vlan_qinqinq" : 0,
+              "invalid" : 0,
+              "pppoe" : 0,
+              "ipv4_in_ipv6" : 0,
+              "ipv6" : 334,
+              "vlan" : 0,
+              "sctp" : 0,
+              "ieee8021ah" : 0,
+              "ipv6_in_ipv6" : 0,
+              "ppp" : 0,
+              "udp" : 5316,
+              "max_mac_addrs_src" : 0,
+              "sll" : 0,
+              "ipv4" : 36781,
+              "vlan_qinq" : 0,
+              "max_pkt_size" : 1514,
+              "raw" : 0,
+              "avg_pkt_size" : 333,
+              "vntag" : 0,
+              "null" : 0,
+              "max_mac_addrs_dst" : 0,
+              "teredo" : 0,
+              "nsh" : 0,
+              "esp" : 0,
+              "too_many_layers" : 0,
+              "chdlc" : 0,
+              "gre" : 0
+            },
+            "memcap_pressure" : 5,
+            "uptime" : 37087,
+            "file_store" : {
+              "open_files" : 0
+            },
+            "memcap_pressure_max" : 5,
+            "flow_bypassed" : {
+              "closed" : 0,
+              "local_bytes" : 0,
+              "local_capture_bytes" : 0,
+              "local_capture_pkts" : 0,
+              "pkts" : 0,
+              "bytes" : 0,
+              "local_pkts" : 0
+            }
+          },
+          "log" : {
+            "offset" : 41908826,
+            "file" : {
+              "path" : "/var/log/suricata/eve.json"
+            }
+          },
+          "@version" : "1",
+          "tags" : [
+            "beats_input_raw_event",
+            "ids_event",
+            "suricata"
+          ],
+          "agent" : {
+            "version" : "8.19.10",
+            "ephemeral_id" : "a7dd0288-b336-48fa-9b9b-239de92dde3a",
+            "name" : "ip-10-0-1-191.ec2.internal",
+            "type" : "filebeat",
+            "id" : "bb4d0cd1-70c0-4f82-a4f6-df2b741157fe"
+          },
+          "fields" : {
+            "log_type" : "suricata"
+          },
+          "ecs" : {
+            "version" : "8.0.0"
+          },
+          "timestamp" : "2026-01-27T04:37:26.239314+0000",
+          "input" : {
+            "type" : "log"
+          },
+          "event_type" : "stats"
+        },
+        "sort" : [
+          1769488647087
+        ]
+      },
+      {
+        "_index" : "logstash-2026.01.27",
+        "_id" : "loS-_ZsB631-liqsJzZD",
+        "_score" : null,
+        "_source" : {
+          "host" : {
+            "name" : "ip-10-0-1-191.ec2.internal"
+          },
+          "src_ip" : "185.16.39.146",
+          "@version" : "1",
+          "tags" : [
+            "beats_input_raw_event",
+            "ids_event",
+            "suricata"
+          ],
+          "agent" : {
+            "version" : "8.19.10",
+            "ephemeral_id" : "a7dd0288-b336-48fa-9b9b-239de92dde3a",
+            "name" : "ip-10-0-1-191.ec2.internal",
+            "type" : "filebeat",
+            "id" : "bb4d0cd1-70c0-4f82-a4f6-df2b741157fe"
+          },
+          "ecs" : {
+            "version" : "8.0.0"
+          },
+          "in_iface" : "enp39s0",
+          "src_port" : 36384,
+          "input" : {
+            "type" : "log"
+          },
+          "tx_id" : 0,
+          "@timestamp" : "2026-01-27T04:37:26.086Z",
+          "pkt_src" : "wire/pcap",
+          "flow_id" : 1248116203499110,
+          "event_type" : "http",
+          "log" : {
+            "offset" : 41907784,
+            "file" : {
+              "path" : "/var/log/suricata/eve.json"
+            }
+          },
+          "http" : {
+            "protocol" : "HTTP/1.1",
+            "length" : 1522,
+            "status" : 200,
+            "hostname" : "3.230.51.85",
+            "url" : "/",
+            "http_content_type" : "text/html",
+            "http_method" : "GET",
+            "http_user_agent" : "Wget"
+          },
+          "dest_ip" : "10.0.1.191",
+          "metadata" : {
+            "flowints" : {
+              "tcp.retransmission.count" : 1
+            }
+          },
+          "dest_port" : 80,
+          "proto" : "TCP",
+          "fields" : {
+            "log_type" : "suricata"
+          },
+          "timestamp" : "2026-01-27T04:37:24.597387+0000"
+        },
+        "sort" : [
+          1769488646086
+        ]
+      },
+      {
+        "_index" : "logstash-2026.01.27",
+        "_id" : "lYS-_ZsB631-liqsJzZD",
+        "_score" : null,
+        "_source" : {
+          "@timestamp" : "2026-01-27T04:37:26.086Z",
+          "host" : {
+            "name" : "ip-10-0-1-191.ec2.internal"
+          },
+          "stats" : {
+            "defrag" : {
+              "ipv4" : {
+                "reassembled" : 0,
+                "fragments" : 0
+              },
+              "ipv6" : {
+                "reassembled" : 0,
+                "fragments" : 0
+              },
+              "max_frag_hits" : 0
+            },
+            "http" : {
+              "memuse" : 0,
+              "memcap" : 0
+            },
+            "capture" : {
+              "kernel_packets" : 39833,
+              "kernel_drops" : 0,
+              "afpacket" : {
+                "polls" : 754992,
+                "poll_signal" : 0,
+                "poll_timeout" : 736253,
+                "poll_errors" : 0,
+                "send_errors" : 0,
+                "busy_loop_avg" : 0,
+                "poll_data" : 18739
+              },
+              "errors" : 0
+            },
+            "detect" : {
+              "alert" : 103,
+              "alert_queue_overflow" : 0,
+              "engines" : [
+                {
+                  "rules_failed" : 0,
+                  "last_reload" : "2026-01-26T18:19:23.801028+0000",
+                  "id" : 0,
+                  "rules_loaded" : 47893
+                }
+              ],
+              "alerts_suppressed" : 2124
+            },
+            "app_layer" : {
+              "flow" : {
+                "nfs_udp" : 0,
+                "telnet" : 0,
+                "dhcp" : 21,
+                "rfb" : 0,
+                "failed_tcp" : 3,
+                "bittorrent-dht" : 0,
+                "dcerpc_tcp" : 0,
+                "quic" : 0,
+                "ssh" : 18,
+                "ntp" : 2461,
+                "ftp" : 0,
+                "tls" : 9,
+                "ike" : 0,
+                "ftp-data" : 0,
+                "nfs_tcp" : 0,
+                "snmp" : 0,
+                "dns_tcp" : 0,
+                "dns_udp" : 14,
+                "smb" : 0,
+                "tftp" : 0,
+                "krb5_udp" : 0,
+                "http" : 1953,
+                "smtp" : 0,
+                "sip" : 0,
+                "dcerpc_udp" : 0,
+                "krb5_tcp" : 0,
+                "imap" : 0,
+                "failed_udp" : 324,
+                "rdp" : 0,
+                "mqtt" : 0,
+                "http2" : 0
+              },
+              "tx" : {
+                "nfs_udp" : 0,
+                "dcerpc_tcp" : 0,
+                "dhcp" : 42,
+                "rfb" : 0,
+                "telnet" : 0,
+                "bittorrent-dht" : 0,
+                "quic" : 0,
+                "ssh" : 0,
+                "ntp" : 2461,
+                "ftp" : 0,
+                "tls" : 0,
+                "ftp-data" : 0,
+                "ike" : 0,
+                "nfs_tcp" : 0,
+                "snmp" : 0,
+                "dns_tcp" : 0,
+                "smb" : 0,
+                "dns_udp" : 28,
+                "tftp" : 0,
+                "krb5_udp" : 0,
+                "http" : 1954,
+                "dcerpc_udp" : 0,
+                "sip" : 0,
+                "smtp" : 0,
+                "krb5_tcp" : 0,
+                "imap" : 0,
+                "rdp" : 0,
+                "mqtt" : 0,
+                "http2" : 0
+              },
+              "error" : {
+                "nfs_udp" : {
+                  "internal" : 0,
+                  "alloc" : 0,
+                  "parser" : 0
+                },
+                "telnet" : {
+                  "gap" : 0,
+                  "internal" : 0,
+                  "alloc" : 0,
+                  "parser" : 0
+                },
+                "dhcp" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "failed_tcp" : {
+                  "gap" : 0
+                },
+                "rfb" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "dcerpc_tcp" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "bittorrent-dht" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "quic" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "ssh" : {
+                  "gap" : 0,
+                  "internal" : 0,
+                  "alloc" : 0,
+                  "parser" : 0
+                },
+                "ntp" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "ftp" : {
+                  "gap" : 0,
+                  "internal" : 0,
+                  "alloc" : 0,
+                  "parser" : 0
+                },
+                "tls" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "ftp-data" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "ike" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "nfs_tcp" : {
+                  "gap" : 0,
+                  "internal" : 0,
+                  "alloc" : 0,
+                  "parser" : 0
+                },
+                "snmp" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "dns_tcp" : {
+                  "gap" : 0,
+                  "internal" : 0,
+                  "alloc" : 0,
+                  "parser" : 0
+                },
+                "smb" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "dns_udp" : {
+                  "internal" : 0,
+                  "alloc" : 0,
+                  "parser" : 0
+                },
+                "tftp" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "krb5_udp" : {
+                  "internal" : 0,
+                  "alloc" : 0,
+                  "parser" : 0
+                },
+                "http" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "dcerpc_udp" : {
+                  "internal" : 0,
+                  "alloc" : 0,
+                  "parser" : 0
+                },
+                "smtp" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "sip" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "krb5_tcp" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "imap" : {
+                  "gap" : 0,
+                  "internal" : 0,
+                  "alloc" : 0,
+                  "parser" : 0
+                },
+                "rdp" : {
+                  "gap" : 0,
+                  "internal" : 0,
+                  "alloc" : 0,
+                  "parser" : 0
+                },
+                "mqtt" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                },
+                "http2" : {
+                  "gap" : 0,
+                  "alloc" : 0,
+                  "internal" : 0,
+                  "parser" : 0
+                }
+              },
+              "expectations" : 0
+            },
+            "tcp" : {
+              "pseudo_failed" : 0,
+              "midstream_pickups" : 0,
+              "segment_from_pool" : 5454,
+              "insert_data_overlap_fail" : 0,
+              "pkt_on_wrong_thread" : 0,
+              "rst" : 222,
+              "stream_depth_reached" : 2,
+              "memuse" : 1212416,
+              "insert_data_normal_fail" : 0,
+              "ssn_from_pool" : 1969,
+              "pseudo" : 0,
+              "sessions" : 2217,
+              "synack" : 2774,
+              "ssn_from_cache" : 248,
+              "overlap" : 58,
+              "reassembly_memuse" : 233472,
+              "ssn_memcap_drop" : 0,
+              "segment_memcap_drop" : 0,
+              "ack_unseen_data" : 0,
+              "segment_from_cache" : 775,
+              "overlap_diff_data" : 0,
+              "invalid_checksum" : 1,
+              "reassembly_gap" : 0,
+              "syn" : 2289,
+              "active_sessions" : 1
+            },
+            "flow" : {
+              "active" : 22,
+              "get_used_eval_reject" : 0,
+              "end" : {
+                "state" : {
+                  "closed" : 2120,
+                  "local_bypassed" : 0,
+                  "new" : 451,
+                  "established" : 2477
+                },
+                "tcp_state" : {
+                  "closing" : 0,
+                  "closed" : 2119,
+                  "fin_wait1" : 0,
+                  "syn_sent" : 0,
+                  "last_ack" : 1,
+                  "close_wait" : 0,
+                  "established" : 2,
+                  "syn_recv" : 94,
+                  "fin_wait2" : 0,
+                  "time_wait" : 0,
+                  "none" : 0
+                },
+                "tcp_liberal" : 0
+              },
+              "get_used_eval_busy" : 0,
+              "spare" : 9898,
+              "wrk" : {
+                "spare_sync" : 49,
+                "spare_sync_incomplete" : 6,
+                "flows_evicted_pkt_inject" : 499,
+                "spare_sync_empty" : 0,
+                "flows_evicted" : 6,
+                "flows_evicted_needs_work" : 257,
+                "spare_sync_avg" : 99,
+                "flows_injected" : 251,
+                "flows_injected_max" : 0
+              },
+              "recycler" : {
+                "recycled" : 4791,
+                "queue_avg" : 0,
+                "queue_max" : 5
+              },
+              "icmpv6" : 10,
+              "memcap" : 0,
+              "udp" : 2820,
+              "tcp" : 2240,
+              "memuse" : 7154304,
+              "mgr" : {
+                "full_hash_pass" : 3724,
+                "rows_maxlen" : 2,
+                "flows_checked" : 10703,
+                "flows_notimeout" : 5661,
+                "flows_timeout" : 5042,
+                "flows_evicted" : 5042,
+                "flows_evicted_needs_work" : 251,
+                "rows_per_sec" : 6553
+              },
+              "emerg_mode_entered" : 0,
+              "get_used" : 0,
+              "icmpv4" : 0,
+              "get_used_eval" : 0,
+              "get_used_failed" : 0,
+              "tcp_reuse" : 6,
+              "total" : 5070,
+              "emerg_mode_over" : 0
+            },
+            "ftp" : {
+              "memuse" : 0,
+              "memcap" : 0
+            },
+            "decoder" : {
+              "erspan" : 0,
+              "gre" : 0,
+              "event" : {
+                "erspan" : {
+                  "unsupported_version" : 0,
+                  "too_many_vlan_layers" : 0,
+                  "header_too_small" : 0
+                },
+                "icmpv6" : {
+                  "pkt_too_small" : 0,
+                  "unassigned_type" : 0,
+                  "unknown_code" : 0,
+                  "ipv6_unknown_version" : 0,
+                  "ipv6_trunc_pkt" : 0,
+                  "mld_message_with_invalid_hl" : 0,
+                  "unknown_type" : 0,
+                  "experimentation_type" : 0
+                },
+                "ethernet" : {
+                  "pkt_too_small" : 0
+                },
+                "vxlan" : {
+                  "unknown_payload_type" : 0
+                },
+                "mpls" : {
+                  "bad_label_reserved" : 0,
+                  "header_too_small" : 0,
+                  "unknown_payload_type" : 0,
+                  "bad_label_router_alert" : 0,
+                  "bad_label_implicit_null" : 0,
+                  "pkt_too_small" : 0
+                },
+                "tcp" : {
+                  "opt_invalid_len" : 0,
+                  "hlen_too_small" : 0,
+                  "opt_duplicate" : 0,
+                  "pkt_too_small" : 0,
+                  "invalid_optlen" : 0
+                },
+                "geneve" : {
+                  "unknown_payload_type" : 0
+                },
+                "icmpv4" : {
+                  "unknown_code" : 0,
+                  "ipv4_trunc_pkt" : 0,
+                  "ipv4_unknown_ver" : 0,
+                  "pkt_too_small" : 0,
+                  "unknown_type" : 0
+                },
+                "ltnull" : {
+                  "unsupported_type" : 0,
+                  "pkt_too_small" : 0
+                },
+                "pppoe" : {
+                  "wrong_code" : 0,
+                  "pkt_too_small" : 0,
+                  "malformed_tags" : 0
+                },
+                "ipv6" : {
+                  "exthdr_dupl_hh" : 0,
+                  "hopopts_only_padding" : 0,
+                  "fh_non_zero_reserved_field" : 0,
+                  "exthdr_useless_fh" : 0,
+                  "exthdr_invalid_optlen" : 0,
+                  "trunc_pkt" : 0,
+                  "exthdr_dupl_rh" : 0,
+                  "exthdr_ah_res_not_null" : 0,
+                  "frag_invalid_length" : 0,
+                  "trunc_exthdr" : 0,
+                  "unknown_next_header" : 0,
+                  "frag_ignored" : 0,
+                  "ipv6_in_ipv6_too_small" : 0,
+                  "exthdr_dupl_ah" : 0,
+                  "dstopts_unknown_opt" : 0,
+                  "data_after_none_header" : 0,
+                  "icmpv4" : 0,
+                  "dstopts_only_padding" : 0,
+                  "exthdr_dupl_eh" : 0,
+                  "rh_type_0" : 0,
+                  "ipv6_in_ipv6_wrong_version" : 0,
+                  "frag_pkt_too_large" : 0,
+                  "exthdr_dupl_dh" : 0,
+                  "hopopts_unknown_opt" : 0,
+                  "frag_overlap" : 0,
+                  "wrong_ip_version" : 0,
+                  "ipv4_in_ipv6_too_small" : 0,
+                  "ipv4_in_ipv6_wrong_version" : 0,
+                  "zero_len_padn" : 0,
+                  "exthdr_dupl_fh" : 0,
+                  "pkt_too_small" : 0
+                },
+                "vlan" : {
+                  "too_many_layers" : 0,
+                  "unknown_type" : 0,
+                  "header_too_small" : 0
+                },
+                "sctp" : {
+                  "pkt_too_small" : 0
+                },
+                "ieee8021ah" : {
+                  "header_too_small" : 0
+                },
+                "ppp" : {
+                  "wrong_type" : 0,
+                  "unsup_proto" : 0,
+                  "ip4_pkt_too_small" : 0,
+                  "ip6_pkt_too_small" : 0,
+                  "pkt_too_small" : 0,
+                  "vju_pkt_too_small" : 0
+                },
+                "ipraw" : {
+                  "invalid_ip_version" : 0
+                },
+                "udp" : {
+                  "len_invalid" : 0,
+                  "hlen_too_small" : 0,
+                  "pkt_too_small" : 0,
+                  "hlen_invalid" : 0
+                },
+                "dce" : {
+                  "pkt_too_small" : 0
+                },
+                "sll" : {
+                  "pkt_too_small" : 0
+                },
+                "ipv4" : {
+                  "opt_invalid" : 0,
+                  "frag_pkt_too_large" : 0,
+                  "opt_invalid_len" : 0,
+                  "trunc_pkt" : 0,
+                  "icmpv6" : 0,
+                  "frag_overlap" : 0,
+                  "opt_malformed" : 0,
+                  "wrong_ip_version" : 0,
+                  "opt_unknown" : 0,
+                  "opt_eol_required" : 0,
+                  "frag_ignored" : 0,
+                  "opt_pad_required" : 0,
+                  "hlen_too_small" : 0,
+                  "opt_duplicate" : 0,
+                  "iplen_smaller_than_hlen" : 0,
+                  "pkt_too_small" : 0
+                },
+                "vntag" : {
+                  "unknown_type" : 0,
+                  "header_too_small" : 0
+                },
+                "nsh" : {
+                  "unknown_payload" : 0,
+                  "unsupported_type" : 0,
+                  "header_too_small" : 0,
+                  "unsupported_version" : 0,
+                  "bad_header_length" : 0,
+                  "reserved_type" : 0
+                },
+                "esp" : {
+                  "pkt_too_small" : 0
+                },
+                "chdlc" : {
+                  "pkt_too_small" : 0
+                },
+                "gre" : {
+                  "version1_flags" : 0,
+                  "version1_chksum" : 0,
+                  "version1_wrong_protocol" : 0,
+                  "version1_ssr" : 0,
+                  "version0_malformed_sre_hdr" : 0,
+                  "version1_route" : 0,
+                  "version1_recur" : 0,
+                  "wrong_version" : 0,
+                  "version0_recur" : 0,
+                  "version1_hdr_too_big" : 0,
+                  "version0_hdr_too_big" : 0,
+                  "version1_no_key" : 0,
+                  "version0_flags" : 0,
+                  "pkt_too_small" : 0,
+                  "version1_malformed_sre_hdr" : 0
+                }
+              },
+              "arp" : 2742,
+              "icmpv6" : 10,
+              "ethernet" : 39833,
+              "pkts" : 39833,
+              "vxlan" : 0,
+              "tcp" : 31765,
+              "mpls" : 0,
+              "geneve" : 0,
+              "icmpv4" : 0,
+              "bytes" : 13281784,
+              "vlan_qinqinq" : 0,
+              "invalid" : 0,
+              "pppoe" : 0,
+              "ipv6" : 334,
+              "vlan" : 0,
+              "sctp" : 0,
+              "ipv4_in_ipv6" : 0,
+              "ieee8021ah" : 0,
+              "ipv6_in_ipv6" : 0,
+              "ppp" : 0,
+              "udp" : 5316,
+              "max_mac_addrs_src" : 0,
+              "sll" : 0,
+              "vlan_qinq" : 0,
+              "ipv4" : 36757,
+              "raw" : 0,
+              "max_pkt_size" : 1514,
+              "avg_pkt_size" : 333,
+              "vntag" : 0,
+              "null" : 0,
+              "max_mac_addrs_dst" : 0,
+              "teredo" : 0,
+              "nsh" : 0,
+              "esp" : 0,
+              "too_many_layers" : 0,
+              "chdlc" : 0,
+              "unknown_ethertype" : 0
+            },
+            "memcap_pressure" : 5,
+            "uptime" : 37079,
+            "file_store" : {
+              "open_files" : 0
+            },
+            "memcap_pressure_max" : 5,
+            "flow_bypassed" : {
+              "closed" : 0,
+              "local_bytes" : 0,
+              "local_capture_bytes" : 0,
+              "local_capture_pkts" : 0,
+              "local_pkts" : 0,
+              "pkts" : 0,
+              "bytes" : 0
+            }
+          },
+          "log" : {
+            "file" : {
+              "path" : "/var/log/suricata/eve.json"
+            },
+            "offset" : 41899884
+          },
+          "@version" : "1",
+          "tags" : [
+            "beats_input_raw_event",
+            "ids_event",
+            "suricata"
+          ],
+          "agent" : {
+            "version" : "8.19.10",
+            "ephemeral_id" : "a7dd0288-b336-48fa-9b9b-239de92dde3a",
+            "name" : "ip-10-0-1-191.ec2.internal",
+            "type" : "filebeat",
+            "id" : "bb4d0cd1-70c0-4f82-a4f6-df2b741157fe"
+          },
+          "fields" : {
+            "log_type" : "suricata"
+          },
+          "ecs" : {
+            "version" : "8.0.0"
+          },
+          "timestamp" : "2026-01-27T04:37:18.238793+0000",
+          "input" : {
+            "type" : "log"
+          },
+          "event_type" : "stats"
+        },
+        "sort" : [
+          1769488646086
+        ]
+      }
+    ]
+  }
+}
+ubuntu@ip-10-0-1-105:~$
+

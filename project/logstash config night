@@ -1,0 +1,123 @@
+ubuntu@ip-10-0-1-105:~/docker-elk/logstash/pipeline$ cat logstash.conf
+input {
+  beats {
+    port => 5044
+  }
+}
+
+filter {
+  # 1. Parse JSON for Falco and Suricata
+  # This checks the file path sent by Filebeat to identify the source
+  if [log][file][path] =~ "falco" or [log][file][path] =~ "suricata" {
+    json {
+      source => "message"
+      target => "event_data" # Groups parsed fields to avoid cluttering the root
+    }
+  }
+
+  # 2. Add specific tags for easier filtering in Kibana Dashboards
+  if [log][file][path] =~ "suricata" {
+    mutate { 
+      add_tag => [ "ids_event", "suricata" ] 
+      add_field => { 
+        "[@metadata][log_type]" => "suricata"
+        "[fields][log_type]" => "suricata"
+      }
+    }
+  }
+  
+  if [log][file][path] =~ "falco" {
+    mutate { 
+      add_tag => [ "runtime_event", "falco" ] 
+      add_field => { 
+        "[@metadata][log_type]" => "falco"
+        "[fields][log_type]" => "falco"
+      }
+    }
+  }
+
+  if [log][file][path] =~ "modsec" {
+    mutate { 
+      add_tag => [ "waf_event", "modsecurity" ] 
+      add_field => { 
+        "[@metadata][log_type]" => "modsecurity"
+        "[fields][log_type]" => "modsecurity"
+      }
+    }
+  }
+
+  # 3. Parse ModSecurity JSON (different structure)
+  if [log][file][path] =~ "modsec" {
+    json {
+      source => "message"
+    }
+  }
+
+  # 4. Extract event_type for Suricata
+  if [log][file][path] =~ "suricata" and [event_data] {
+    mutate {
+      add_field => {
+        "[event_type]" => "%{[event_data][event_type]}"
+        "[src_ip]" => "%{[event_data][src_ip]}"
+        "[dest_ip]" => "%{[event_data][dest_ip]}"
+      }
+    }
+  }
+
+  # 5. Mark events for Lambda (attack detection logic)
+  # Suricata alerts
+  if [log][file][path] =~ "suricata" and [event_data][event_type] == "alert" {
+    mutate { 
+      add_field => { "[@metadata][to_lambda]" => "true" }
+      add_tag => [ "attack_detected" ]
+    }
+  }
+  
+  # ModSecurity attacks (has messages array)
+  if [log][file][path] =~ "modsec" and [transaction][messages] {
+    mutate { 
+      add_field => { "[@metadata][to_lambda]" => "true" }
+      add_tag => [ "attack_detected" ]
+    }
+  }
+  
+  # Falco warnings
+  if [log][file][path] =~ "falco" and [event_data][priority] == "Warning" {
+    mutate { 
+      add_field => { "[@metadata][to_lambda]" => "true" }
+      add_tag => [ "attack_detected" ]
+    }
+  }
+}
+
+output {
+  # Send attack events to Lambda
+  if [@metadata][to_lambda] == "true" {
+    http {
+      http_method => "post"
+      url => "https://q3on4lz25ypnj6twv5ulvgjiqi0cyyoj.lambda-url.us-east-1.on.aws/"
+      format => "json"
+      headers => {
+        "Content-Type" => "application/json"
+      }
+      # Rate limiting
+      pool_max => 1
+      pool_max_per_route => 1
+      retry_failed => true
+    }
+  }
+  
+  # Always send to Elasticsearch
+  elasticsearch {
+    hosts => ["http://elasticsearch:9200"]
+    index => "logstash-%{+YYYY.MM.dd}"
+  }
+  
+  # Useful for debugging
+  stdout { 
+    codec => rubydebug 
+  }
+}
+ubuntu@ip-10-0-1-105:~/docker-elk/logstash/pipeline$ 
+
+
